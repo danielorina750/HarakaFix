@@ -1,0 +1,1 @@
+{"name":"harakafix","version":"1.0.0","private":true,"scripts":{"dev":"vercel dev","build":"node --check public/app.js && node --check api/index.js"},"dependencies":{"@supabase/supabase-js":"^2.49.0"},"engines":{"node":"22.x"}}

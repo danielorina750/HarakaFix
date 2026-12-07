@@ -1,0 +1,44 @@
+create table if not exists public.mechanics(id uuid primary key default gen_random_uuid(), owner uuid not null unique references auth.users(id), name text not null, specialty text not null, vehicles text not null, lat double precision not null check(lat between -90 and 90), lng double precision not null check(lng between -180 and 180), available boolean default false, verified boolean default false);
+create table if not exists public.vehicles(id uuid primary key default gen_random_uuid(), owner uuid not null default auth.uid() references auth.users(id), model text not null);
+create table if not exists public.requests(id uuid primary key default gen_random_uuid(), owner uuid not null default auth.uid() references auth.users(id), mechanic uuid not null references public.mechanics(id), issue text not null, lat double precision, lng double precision, status text default 'pending' check(status in ('pending','accepted','declined','completed')), created_at timestamptz default now());
+create table if not exists public.parts(id uuid primary key default gen_random_uuid(), owner uuid not null default auth.uid() references auth.users(id), name text not null, compatibility text not null, price numeric not null check(price>=0), contact text not null);
+alter table public.mechanics enable row level security;
+alter table public.vehicles enable row level security;
+alter table public.requests enable row level security;
+alter table public.parts enable row level security;
+create policy mechanic_read on public.mechanics for select to authenticated using(verified or owner=auth.uid());
+create policy mechanic_insert on public.mechanics for insert to authenticated with check(owner=auth.uid() and not verified);
+create policy mechanic_update on public.mechanics for update to authenticated using(owner=auth.uid()) with check(owner=auth.uid());
+revoke update on public.mechanics from authenticated;
+grant update(name,specialty,vehicles,lat,lng,available) on public.mechanics to authenticated;
+create policy vehicle_own on public.vehicles for all to authenticated using(owner=auth.uid()) with check(owner=auth.uid());
+create policy request_read on public.requests for select to authenticated using(owner=auth.uid() or exists(select 1 from public.mechanics m where m.id=mechanic and m.owner=auth.uid()));
+create policy request_insert on public.requests for insert to authenticated with check(owner=auth.uid() and status='pending' and exists(select 1 from public.mechanics m where m.id=mechanic and m.verified and m.available));
+create policy request_update on public.requests for update to authenticated using(exists(select 1 from public.mechanics m where m.id=mechanic and m.owner=auth.uid())) with check(exists(select 1 from public.mechanics m where m.id=mechanic and m.owner=auth.uid()));
+revoke update on public.requests from authenticated;
+grant update(status) on public.requests to authenticated;
+create policy parts_read on public.parts for select to authenticated using(true);
+create policy parts_own on public.parts for all to authenticated using(owner=auth.uid()) with check(owner=auth.uid());
+
+-- V2: manual payments, admin authorization and AI quota.
+create table public.admins(user_id uuid primary key references auth.users(id));
+alter table public.admins enable row level security;
+create policy admin_self on public.admins for select to authenticated using(user_id=auth.uid());
+create function public.is_admin() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.admins where user_id=auth.uid()) $$;
+create table public.payments(id uuid primary key default gen_random_uuid(), owner uuid not null default auth.uid() references auth.users(id), plan text not null check(plan in ('plus','mechanic','supplier','credit')), reference text not null unique check(length(reference) between 6 and 30), status text not null default 'pending' check(status in ('pending','paid','rejected')), created_at timestamptz default now());
+alter table public.payments enable row level security;
+create policy payment_read on public.payments for select to authenticated using(owner=auth.uid() or public.is_admin());
+create policy payment_submit on public.payments for insert to authenticated with check(owner=auth.uid() and status='pending');
+create table public.ai_usage(owner uuid not null references auth.users(id), month date not null, used integer not null default 0, primary key(owner,month));
+alter table public.ai_usage enable row level security;
+create function public.consume_ai() returns boolean language plpgsql security definer set search_path=public as $$
+declare u uuid:=auth.uid(); m date:=date_trunc('month',now() at time zone 'Africa/Nairobi')::date; cap integer:=3; n integer;
+begin if u is null then return false; end if;
+if exists(select 1 from payments where owner=u and plan='plus' and status='paid' and created_at>now()-interval '30 days') then cap:=50; end if;
+cap:=cap+(select count(*)::integer from payments where owner=u and plan='credit' and status='paid' and created_at>=m);
+insert into ai_usage(owner,month,used) values(u,m,0) on conflict do nothing;
+update ai_usage set used=used+1 where owner=u and month=m and used<cap returning used into n;
+return n is not null; end $$;
+create function public.admin_review_payment(p uuid,s text) returns void language plpgsql security definer set search_path=public as $$ begin if not public.is_admin() or s not in ('paid','rejected') then raise exception 'Forbidden'; end if; update payments set status=s where id=p and status='pending'; end $$;
+create function public.admin_verify_mechanic(p uuid,v boolean) returns void language plpgsql security definer set search_path=public as $$ begin if not public.is_admin() then raise exception 'Forbidden'; end if; update mechanics set verified=v where id=p; end $$;
+create policy mechanic_admin_read on public.mechanics for select to authenticated using(public.is_admin());
