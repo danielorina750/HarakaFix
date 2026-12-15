@@ -106,3 +106,32 @@ body #roleNav>a svg{fill:none!important;stroke:currentColor!important;stroke-wid
 body #roleNav>a{justify-self:stretch!important;align-self:stretch!important}
 @media(max-width:720px){body #diagnose .hfDiagnosticVehicle{height:120px}body #diagnose .diagnoseHero{padding:12px!important}body #diagnose .diagnoseHero h2{font-size:22px!important}body #roleNav>a span{font-size:9px!important;letter-spacing:0!important}body #garage #vehicles{grid-template-columns:1fr}body #home .hfHomeWelcome h2{font-size:20px!important}}
 @media(prefers-reduced-motion:reduce){body #home .hfHomeHero,body #roleNav>a,body .hfAiChoice,body .hfCategoryTile{animation:none!important;transition:none!important}}
+
+/* Community directory — reference design */
+body #community .communityHero{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 12px!important;min-height:0!important}
+body #community .communityHero h2{font-size:24px!important;line-height:1.25!important;color:#100e24!important;margin:0!important;letter-spacing:-.04em}
+body #community .communityHero .communityOrbit,body #community .communityHero .eyebrow,body #community .communityHero p:not(.eyebrow){display:none!important}
+body #community .communityLayout{min-width:0!important;gap:16px!important}
+body #community:not(.chatOpened) .communityLayout{grid-template-columns:minmax(0,1fr)!important}
+body #community:not(.chatOpened) .communityChat{display:none!important}
+body #community .communitySidebar{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;min-width:0!important}
+body #community .communitySidebar>.eyebrow,body #community .communitySidebar>h3{display:none!important}
+body #hfGroupTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;background:#fff;border:1px solid #e4dcef;border-radius:24px;gap:3px;margin:0 0 14px}
+body #hfGroupTabs button{min-width:0!important;background:transparent!important;color:#100e24!important;font-size:12px!important;font-weight:650!important;padding:10px 6px!important;border-radius:20px!important;box-shadow:none!important;border:0!important}
+body #hfGroupTabs button[aria-pressed=true]{background:linear-gradient(110deg,#7626f5,#5420d4)!important;color:#fff!important}
+body #communitySearch{width:100%!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #ded8ef!important;border-radius:24px!important;font-size:13px!important;margin:0 0 10px!important;min-height:42px!important}
+body #communityRooms{display:flex!important;flex-direction:column!important;gap:0!important;background:#fff;border:1px solid #e5dff0;border-radius:18px;overflow:hidden;max-height:none!important}
+body #communityRooms>button{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto 14px!important;align-items:center!important;gap:11px!important;text-align:left!important;border:0!important;border-bottom:1px solid #f0edf7!important;border-radius:0!important;box-shadow:none!important;background:white!important;color:#100e24!important;min-height:76px!important;padding:11px 13px!important;width:100%!important;min-width:0!important}
+body #communityRooms>button[hidden]{display:none!important}
+body #communityRooms>button:last-child{border-bottom:0!important}
+body #communityRooms>button[aria-pressed=true]{background:#f4edff!important}
+body #communityRooms .chatGroupAvatar{display:grid!important;place-items:center!important;position:static!important;width:52px!important;height:52px!important;min-width:52px!important;border-radius:50%!important;overflow:hidden!important;background:#7025f5!important;color:white!important;font-size:15px!important}
+body #communityRooms .groupPhoto{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+body #communityRooms .chatGroupInfo{min-width:0!important;display:flex!important;flex-direction:column!important;gap:5px!important}
+body #communityRooms .chatGroupInfo strong{font-size:14px!important;font-weight:750!important;line-height:1.25!important;white-space:normal!important;color:#100e24!important}
+body #communityRooms .chatPreview{font-size:11px!important;color:#716a82!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+body #communityRooms .chatUnread:empty{display:none!important}
+body #communityRooms .chatUnread{grid-column:3!important;position:static!important}
+body #communityRooms .hfGroupChevron{grid-column:4;font-size:24px;line-height:1;color:#100e24}
+body #community .hfGroupEmpty{padding:20px;text-align:center;color:#716a82;font-size:13px}
+@media(max-width:720px){body #communityRooms>button{grid-template-columns:46px minmax(0,1fr) auto 12px!important;gap:9px!important;min-height:68px!important;padding:10px!important}body #communityRooms .chatGroupAvatar{width:46px!important;height:46px!important;min-width:46px!important}body #communityRooms .chatGroupInfo strong{font-size:13px!important}body #community .communityHero h2{font-size:22px!important}}
