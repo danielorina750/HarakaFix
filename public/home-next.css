@@ -185,3 +185,45 @@ body #home .hfServiceGrid>a{min-height:94px!important;padding:10px 3px!important
 body #home .hfServiceGrid>a strong{font-size:11px!important}
 }
 @media(max-width:360px){body #home #homeHero h1{font-size:22px!important}body #home #homeHero>div:first-child{width:65%!important;max-width:65%!important}}
+
+/* Haraka AI flagship workspace */
+body #diagnose>.eyebrow{display:none!important}
+body #diagnose .diagnoseHero{position:relative!important;isolation:isolate;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 45%,#fff 0,#f2eaff 53%,#e5d8ff 100%)!important;border:1px solid #e3d7fa!important;border-radius:24px!important;padding:22px 20px!important;min-height:0!important;box-shadow:0 7px 24px #5420d40a!important}
+body #diagnose .hfAiBrand{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap;gap:8px!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.04em;color:#7025f5!important;margin:0!important}
+body #diagnose .hfAiLive{font-size:10px;letter-spacing:0;color:#6532cf;background:#fff;border:1px solid #e5dcf9;border-radius:20px;padding:5px 8px;font-weight:650}
+body #diagnose .hfDiagnosticVehicle{display:block!important;width:min(100%,420px)!important;height:185px!important;object-fit:cover!important;object-position:center 55%!important;background:#eae1fc!important;border-radius:18px!important;margin:16px auto 18px!important;box-shadow:0 8px 24px #40207818}
+body #diagnose .diagnoseHero h2{font-size:clamp(24px,3vw,36px)!important;line-height:1.15!important;letter-spacing:-.045em!important;color:#100e24!important;margin:0 0 8px!important}
+body #diagnose .diagnoseHero p{font-size:13px!important;line-height:1.5!important;color:#716a82!important;margin:0 auto!important;max-width:380px}
+body #diagnose .diagnoseHero .aiSub,body #diagnose>.benefits{display:none!important}
+body #diagnose .hfAiChoices{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:16px 0!important}
+body #diagnose .hfAiChoices button{background:#fff!important;border:1px solid #e2d9f4!important;box-shadow:0 4px 15px #5420d408!important;min-height:112px!important;border-radius:18px!important;padding:14px 6px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:7px!important;white-space:normal!important;font-size:14px!important;color:#100e24!important}
+body #diagnose .hfAiChoices button svg{width:30px!important;height:30px!important;color:#7025f5!important}
+body #diagnose .hfAiChoices button small{font-size:10px!important;line-height:1.3!important;font-weight:500!important;color:#716a82!important;max-width:130px}
+body #diagnose .hfAiChoices button:hover,body #diagnose .hfAiChoices button:focus-visible{border-color:#7025f5!important;background:#faf7ff!important}
+body #diagnose .hfAiSuggestions{padding:0;margin:18px 0}
+body #diagnose .hfAiSuggestions .hfTryAsking{font-size:17px!important;font-weight:750!important;margin:0 0 10px!important}
+body #diagnose .hfAiSuggestions .aiQuick{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
+body #diagnose .hfAiSuggestions .aiQuick button{display:flex!important;justify-content:space-between!important;align-items:center!important;text-align:left!important;gap:8px!important;min-height:44px!important;padding:11px 12px!important;background:white!important;border:1px solid #e5def2!important;border-radius:13px!important;color:#29213e!important;font-size:12px!important;white-space:normal!important}
+body #diagnose .hfAiSuggestions .aiQuick button:after{content:'↗';font-size:16px;color:#7025f5}
+body #diagnose .hfAiWorkspace{background:#fff!important;border:1px solid #e5def2!important;border-radius:22px!important;padding:22px!important;box-shadow:0 6px 18px #5420d408!important;min-width:0}
+body #diagnose .hfAiComposerTitle{font-size:18px!important;margin:0 0 16px!important;font-weight:750!important}
+body #diagnose .hfAiWorkspace label{font-size:12px!important;font-weight:650!important;color:#514962!important}
+body #diagnose #vehicle,body #diagnose #symptoms{display:block!important;background:#f9f7fd!important;border:1px solid #e2d9f0!important;border-radius:14px!important;font-size:14px!important;width:100%!important;box-sizing:border-box!important;color:#100e24!important;padding:13px!important}
+body #diagnose #symptoms{min-height:105px!important;margin:12px 0!important;resize:vertical}
+body #diagnose #diagnostic .upload{display:block!important;border:1px dashed #c7b2ee!important;background:#faf7ff!important;padding:12px!important;border-radius:14px!important;overflow:hidden;margin:0 0 12px!important}
+body #diagnose #photo{display:block!important;max-width:100%!important;font-size:12px!important;margin-top:8px}
+body #diagnose #diagnostic .actions{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:8px!important;margin:12px 0!important}
+body #diagnose #diagnostic .actions button{min-height:44px!important;padding:10px 14px!important;border-radius:24px!important;min-width:0!important;font-size:12px!important}
+body #diagnose #diagnostic .diagnoseSubmit{background:linear-gradient(115deg,#7025f5,#5420d4)!important;color:#fff!important;border:0!important;font-weight:750!important;box-shadow:0 6px 15px #7025f52a!important}
+body #diagnose #voice,body #diagnose #read{background:#f0e9ff!important;color:#5420d4!important;border:1px solid #e3d8fa!important}
+body #diagnose .aiWelcome{background:#f7f3ff!important;color:#100e24!important;border:1px solid #ece3fb!important;border-radius:16px!important;padding:14px!important;margin:18px 0 12px!important}
+body #diagnose .aiWelcome strong{color:#7025f5!important;font-size:14px!important}
+body #diagnose .aiWelcome p{color:#716a82!important;font-size:12px!important;margin:6px 0 0!important}
+body #diagnose .hfAiSafety{margin-top:18px;padding:14px;border:1px solid #e8e1f2;border-radius:15px;background:#faf9fc;color:#514962;font-size:12px;line-height:1.6}
+body #diagnose .hfAiSafety strong{color:#100e24;font-size:13px}
+body #diagnose .hfAiSafety p{margin:5px 0}
+body #diagnose .hfAiSafety a{color:#7025f5}
+body #diagnose .aiNext{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:16px 0 0!important}
+body #diagnose .aiNext a,body #diagnose .aiNext button{font-size:12px!important;background:#f0e9ff!important;color:#5420d4!important;border-radius:12px!important;padding:9px 12px!important;text-decoration:none!important}
+@media(min-width:1000px){body #diagnose .diagnoseHero{padding:30px!important}body #diagnose .hfDiagnosticVehicle{height:220px!important}body #diagnose .hfAiWorkspace{padding:24px!important}}
+@media(max-width:720px){body #diagnose .diagnoseHero{padding:16px 10px!important;border-radius:20px!important}body #diagnose .hfAiBrand{font-size:20px!important}body #diagnose .hfDiagnosticVehicle{width:min(100%,285px)!important;height:140px!important;margin:12px auto!important}body #diagnose .diagnoseHero h2{font-size:23px!important}body #diagnose .diagnoseHero p{font-size:12px!important}body #diagnose .hfAiChoices{gap:7px!important;margin:12px 0!important}body #diagnose .hfAiChoices button{min-height:100px!important;border-radius:14px!important;padding:9px 4px!important;font-size:12px!important}body #diagnose .hfAiChoices button svg{width:26px!important;height:26px!important}body #diagnose .hfAiChoices button small{font-size:9px!important}body #diagnose .hfAiSuggestions .aiQuick{grid-template-columns:minmax(0,1fr)!important}body #diagnose .hfAiWorkspace{padding:14px!important}body #diagnose #diagnostic .actions button{font-size:11px!important;padding:9px!important}}
