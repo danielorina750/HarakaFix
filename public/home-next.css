@@ -92,3 +92,17 @@ body #home .hfServiceGrid{grid-template-columns:repeat(3,minmax(0,1fr))!importan
 body #home .hfServiceGrid>a{min-width:0!important;gap:7px!important}
 body #home .hfServiceGrid>a strong{font-size:13px!important}
 @media(max-width:720px){body #home #homeHero{min-height:215px!important;padding:18px!important}body #home #homeHero .hfHeroArt{inset:0 0 0 40%!important}body #home #homeHero .hfHeroArt .hfBannerPhoto{object-position:55% 35%}body #home #homeHero>div:first-child{max-width:65%!important}body #home #homeHero h1{font-size:26px!important}body #home #homeHero p{font-size:12px!important}body #home .hfServiceGrid>a strong{font-size:11px!important}body #home .hfServiceGrid>a{min-height:92px!important}}
+
+/* Compact reference layout: diagnostic vehicle and shared page rhythm */
+body #diagnose .hfDiagnosticVehicle{display:block;width:min(100%,340px);height:142px;margin:8px auto 16px;object-fit:contain;border-radius:20px;background:#eee5ff}
+body #diagnose .hfTryAsking,body #garage .hfVehicleHeading{font-size:16px!important;line-height:1.3;margin:16px 0 9px;color:#100e24!important}
+body #diagnose .diagnoseHero{background:#f3f0fc!important;box-shadow:none!important;border:0!important}
+body #diagnose .diagnoseHero h2{color:#100e24!important;font-size:24px!important;line-height:1.2!important}
+body #diagnose .diagnoseHero p{color:#716a82!important;font-size:13px!important}
+body #nearby>h2,body #garage>h2,body #account>h2{font-size:24px!important;letter-spacing:-.04em!important;line-height:1.2!important}
+body #garage #vehicles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+body #garage #vehicles>*{min-width:0;border-radius:16px;border:1px solid #ded8ef;padding:12px;background:white;color:#100e24}
+body #roleNav>a svg{fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+body #roleNav>a{justify-self:stretch!important;align-self:stretch!important}
+@media(max-width:720px){body #diagnose .hfDiagnosticVehicle{height:120px}body #diagnose .diagnoseHero{padding:12px!important}body #diagnose .diagnoseHero h2{font-size:22px!important}body #roleNav>a span{font-size:9px!important;letter-spacing:0!important}body #garage #vehicles{grid-template-columns:1fr}body #home .hfHomeWelcome h2{font-size:20px!important}}
+@media(prefers-reduced-motion:reduce){body #home .hfHomeHero,body #roleNav>a,body .hfAiChoice,body .hfCategoryTile{animation:none!important;transition:none!important}}
