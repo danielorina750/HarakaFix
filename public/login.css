@@ -12,3 +12,43 @@ body{background:#f1f1f1;color:#070c1d}.scene{background:linear-gradient(0deg,#07
 
 /* Light violet sign-in */
 :root{color-scheme:light}body{background:#f7f6fa;color:#242036}.scene{background:linear-gradient(140deg,#eee5ff,#ded0ff);color:#242036}.scene .eyebrow,.brand span,em{color:#7135f5}.brand small,.story p{color:#655b77}.formcard{color:#242036}.primary{background:#7135f5;color:#fff}.tabs{background:#ede8f5}.tabs button[aria-pressed=true]{background:white;color:#6532cf}.tabs button,#intro,.or,small{color:#756d86}input,button.google{background:#fff;color:#242036;border-color:#e5e0ed}.formcard>.eyebrow,.link,.passwordWrap button{color:#6532cf}.or:before,.or:after{background:#e5e0ed}#status{color:#6532cf}.google:hover{background:#f0eaff}
+
+/* HarakaFix premium light authentication */
+:root{color-scheme:light}
+body{font-family:Manrope,system-ui,sans-serif;background:#f8f7fc;color:#100e24}
+.auth{max-width:1440px;min-height:100svh;grid-template-columns:1.05fr 1fr;padding:18px;gap:20px}
+.scene{position:relative;isolation:isolate;border-radius:30px;padding:clamp(28px,4vw,58px);background:radial-gradient(ellipse at 20% 25%,#a347f5 0,transparent 48%),radial-gradient(ellipse at 90% 78%,#7025f5 0,transparent 52%),linear-gradient(135deg,#5420d4,#361087);color:white;overflow:hidden}
+.scene:before{content:'';position:absolute;z-index:-1;inset:0;background-image:radial-gradient(#ffffff25 .8px,transparent .8px);background-size:23px 23px;mask-image:linear-gradient(135deg,#000,transparent 65%)}
+.brand{font-size:28px;gap:12px;letter-spacing:-.04em}
+.brand img{width:52px;height:52px;padding:8px;border-radius:14px;background:#fff}
+.brand span{color:#ded0ff}.brand small{color:#eee5ff;letter-spacing:.15em;font-size:9px}
+.art.hfLoginArt{display:grid;place-items:center;min-height:0;width:100%;margin:20px 0}
+.art.hfLoginArt svg{display:block;width:100%;max-height:340px;filter:drop-shadow(0 10px 24px #270a6329)}
+.story h1{font-size:clamp(38px,5vw,68px);letter-spacing:-.055em;line-height:1.07;font-weight:800}
+.story h1 em{color:#d5c0ff}
+.scene .eyebrow{color:#e8dcff;font-size:10px;letter-spacing:.14em}
+.story p{color:#eee8ff;font-size:14px;line-height:1.7;max-width:440px}
+.formside{padding:30px 20px;align-items:center}
+.formcard{background:white;border:1px solid #e8e2f1;border-radius:28px;padding:clamp(24px,3.4vw,42px);box-shadow:0 15px 55px #32116c0a;width:min(100%,465px);color:#100e24}
+.formcard>.eyebrow{font-size:9px;letter-spacing:.1em;color:#7025f5}
+.formcard h2{font-size:clamp(28px,3vw,39px);letter-spacing:-.045em;margin:10px 0}
+#intro{font-size:13px;line-height:1.5;color:#716a82}
+.tabs{border-radius:14px;background:#f2eefb;padding:4px;margin:24px 0 16px;gap:4px}
+.tabs button{font-size:13px;min-height:40px;border-radius:11px;color:#716a82}
+.tabs button[aria-pressed=true]{background:white;color:#5420d4;box-shadow:0 2px 8px #5420d412}
+.google{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:13px;border:1px solid #ded8ef!important;border-radius:14px;color:#100e24!important;background:white!important}
+.google:hover{background:#faf7ff!important}
+.g{margin:0}.or{font-size:11px;margin:20px 0;color:#716a82}.or:before,.or:after{background:#e6e1ef}
+.formcard label{font-size:12px;color:#514962;font-weight:750;margin:14px 0}
+.formcard input{background:#faf8fe;border:1px solid #ded8ef;color:#100e24;font-size:14px;min-height:48px;border-radius:12px;padding:12px}
+.formcard input::placeholder{color:#91899e}
+.passwordWrap{display:block;position:relative}.passwordWrap input{padding-right:68px}.passwordWrap button{top:4px;color:#7025f5}
+.primary{background:linear-gradient(110deg,#7025f5,#5420d4);border-radius:14px;min-height:48px;box-shadow:0 7px 18px #7025f52b;font-size:14px}
+.primary:hover{background:#5420d4}
+.link{font-size:12px;color:#7025f5;min-height:36px}
+#status{font-size:12px;line-height:1.5;margin:4px 0;color:#5420d4;min-height:0}
+#status:empty{display:none}
+.hfLoginFoot{display:block;text-align:center;font-size:10px;color:#716a82;border-top:1px solid #eee9f5;padding-top:15px;margin-top:14px}
+button:focus-visible,input:focus-visible{outline:2px solid #7025f5;outline-offset:2px}
+@media(max-width:760px){.auth{display:flex;flex-direction:column;padding:0;gap:0}.scene{border-radius:0 0 26px 26px;min-height:0;padding:20px 20px 24px}.brand{font-size:22px}.brand img{width:42px;height:42px;padding:5px}.art.hfLoginArt{margin:8px auto;width:min(100%,330px)}.art.hfLoginArt svg{max-height:155px}.story h1{font-size:32px;margin:4px 0}.story h1 br{display:none}.story .eyebrow{font-size:9px;margin:0 0 5px}.story p{display:block;font-size:11px;line-height:1.5;margin:7px 0 0}.formside{display:block;padding:18px 16px 28px}.formcard{padding:22px 18px;margin:auto;border-radius:22px;box-shadow:0 6px 24px #5420d408}.formcard h2{font-size:29px}.formcard>.eyebrow{display:block}.tabs{margin:18px 0 12px}.or{margin:14px 0}.formcard label{margin:12px 0}.formcard input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
